@@ -1,3 +1,9 @@
 {
-  "tickRateHz": 30
+  "tickRateHz": 30,
+  "crouchSpeed": 2.0,
+  "walkSpeed": 3.5,
+  "runSpeed": 6.0,
+  "capsuleRadius": 0.35,
+  "standHeight": 1.8,
+  "crouchHeight": 1.2
 }

@@ -9,6 +9,8 @@ public sealed class FakeWorld : IWorldQuery
     private static readonly Vector3[] Axes = [Vector3.UnitX, Vector3.UnitY, Vector3.UnitZ];
     private readonly List<Box> _boxes = [];
 
+    public CapsuleShape LastShape { get; private set; }
+
     public FakeWorld AddGround(float height = 0f)
     {
         _boxes.Add(new Box(
@@ -25,6 +27,7 @@ public sealed class FakeWorld : IWorldQuery
 
     public MoveResult MoveCapsule(Vector3 from, Vector3 motion, CapsuleShape shape)
     {
+        LastShape = shape;
         Vector3 segmentStart = from + Vector3.UnitY * shape.Radius;
         Vector3 segmentEnd = segmentStart + motion;
         float earliest = 1f;

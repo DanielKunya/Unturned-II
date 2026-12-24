@@ -36,7 +36,31 @@ public static class TuningLoader
                 throw new InvalidDataException($"{fileName}: 'tickRateHz' must be a positive integer.");
             }
 
-            return new Tuning(tickRateHz);
+            return new Tuning(
+                tickRateHz,
+                ReadPositiveNumber(document, fileName, "crouchSpeed"),
+                ReadPositiveNumber(document, fileName, "walkSpeed"),
+                ReadPositiveNumber(document, fileName, "runSpeed"),
+                ReadPositiveNumber(document, fileName, "capsuleRadius"),
+                ReadPositiveNumber(document, fileName, "standHeight"),
+                ReadPositiveNumber(document, fileName, "crouchHeight"));
         }
+    }
+
+    private static float ReadPositiveNumber(JsonDocument document, string fileName, string field)
+    {
+        if (!document.RootElement.TryGetProperty(field, out JsonElement element))
+        {
+            throw new InvalidDataException($"{fileName}: missing required field '{field}'.");
+        }
+
+        if (element.ValueKind != JsonValueKind.Number
+            || !element.TryGetDouble(out double value)
+            || value <= 0)
+        {
+            throw new InvalidDataException($"{fileName}: '{field}' must be a positive number.");
+        }
+
+        return (float)value;
     }
 }
