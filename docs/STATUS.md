@@ -1,7 +1,7 @@
 # Status
 Tarefa atual: M1-01
 Concluídas: M0-01 (solução, pastas, global.json, .gitignore, LFS); M0-02 (projeto Godot C# referenciando o Core; --headless --quit sai com 0); M0-03 (tools/check.sh e CI; CI verde no commit vazio 664ceac; remote origin = https://github.com/DanielKunya/Unturned-II.git); M0-04 (ArchitectureTests: falha se o Core referenciar Godot; verificado em vermelho com sonda temporária GodotSharp e revertida); M0-05 (Boot com --server/--client/--scenario=; cenário boot headless sai com 0, cenário desconhecido sai com 1, check.sh ganhou --scenario=all); M0-06 (IRandom/SeededRandom com semente, Tick, ILogger/ConsoleLogger, Tuning + TuningLoader com erro claro de arquivo e campo, data/tuning.json com tickRateHz=30; 13 testes verdes; check.sh verde)
-Portão M0: verificação em clone novo pendente (rodar tools/check.sh num clone limpo após o push do M0-06).
+Portão M0: verificado — tools/check.sh saiu com 0 num clone novo limpo em 10ead96 e o CI (ubuntu) está verde no mesmo commit; M0 fechado.
 Bloqueios: nenhum.
 APIs não verificadas: nenhuma pendente. Verificadas em docs 4.8: dotnet/project/solution_directory e Godot.NET.Sdk 4.8.0 no NuGet; alvo net10.0 compila com o SDK; OS.GetCmdlineUserArgs() devolve string[] (PackedStringArray não existe na API C# — confirmado via metadados de GodotSharp.dll); SceneTree.Quit(int), CreateTimer(double)+Timeout e ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame) confirmados no GodotSharp.xml e compilando contra GodotSharp.dll.
 Aguardando humano: nada; M1-01 (IWorldQuery e fake de plano e paredes) é código puro.
