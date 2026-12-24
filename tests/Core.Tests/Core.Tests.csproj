@@ -23,4 +23,8 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include="..\..\data\tuning.json" Link="tuning.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
